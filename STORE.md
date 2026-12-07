@@ -101,8 +101,18 @@ npx eas-cli@latest build --platform android --profile production
     - **Play: live.** 1.0.2 (7) was approved on Nov 20 and is live in 178 countries, with release notes in 81
       languages. The same API edit published the store listing in 81 languages, and the subscription text went
       out in 81 languages.
-    - **App Store: 1.0.2 (build 10), the subscription group and both subscriptions are waiting for review**,
-      submitted on Nov 20 at 14:02 UTC. It releases itself on approval.
+    - **App Store: 1.0.2 (build 10), the subscription group and both subscriptions are waiting for review again**,
+      resubmitted on Dec 7 at 10:16 UTC. It releases itself on approval.
+      - **Rejected on Dec 2** for two reasons:
+        - **2.3.7 (prices in screenshots):** the paywall screenshot showed the subscription prices. It was deleted,
+          leaving five App Store screenshots.
+        - **2.1(b) ("an error message when we attempted to subscribe"):** the Paid Apps agreement is still "Pending
+          User Info". App Store Connect only offers a W-9, which doesn't fit a foreign-owned single-member LLC, and
+          Apple Finance hasn't enabled a W-8BEN yet. The bank account was also still "Processing" on Dec 7. Expect
+          the same 2.1(b) rejection unless the agreement turns Active before the reviewer tests the purchase. When it
+          does, check that the products load in TestFlight build 10.
+      - To resubmit after a rejection: on the version page, click **Update Review**, then on the submission page
+        click **Resubmit to App Review**. That keeps the subscriptions in the same submission.
       - 1.0.0 (build 7) had been waiting since Nov 14. It was pulled, and the same App Store version was renamed
         1.0.2, with build 10 and the text in 50 App Store languages (name, subtitle, description, keywords, and the
         subscription group and both subscriptions).
@@ -210,7 +220,8 @@ Free in 175 regions; iPhone only, with Mac and Vision Pro availability off.
 - **URLs:** Support `https://ambodo-api.onrender.com/support` · Privacy policy `https://ambodo-api.onrender.com/privacy`
 - **Copyright:** 2026 Bonhomie LLC
 - **Screenshots:** App Store Connect's required slot is *iPhone with Dynamic Island (medium display)*, so upload
-  `store/ios-6.3/01…06.jpg` (1206×2622). The 6.9" originals in `store/ios/` are optional. iPhone-only app, so no iPad
+  `store/ios-6.3/01…05.jpg` (1206×2622). There's no paywall shot for iOS, because Apple rejects prices in screenshots
+  (guideline 2.3.7). The 6.9" originals in `store/ios/` are optional. iPhone-only app, so no iPad
   shots are needed. To remake the 6.3" set after new art:
   `for f in store/ios/*.jpg; do sips -z 2622 1206 "$f" --out "store/ios-6.3/${f##*/}"; done`
 - **Content rights:** Yes, it shows third-party content and you have the rights (co-parents' messages, which the terms

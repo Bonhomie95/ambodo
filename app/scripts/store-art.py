@@ -99,6 +99,8 @@ def shots(raw_dir):
     ]:
         (OUT / platform).mkdir(parents=True, exist_ok=True)
         for i, (name, head, sub, glow) in enumerate(SLIDES, 1):
+            if platform == 'ios' and name == 'plan':
+                continue  # the paywall shows prices, which Apple rejects in screenshots (guideline 2.3.7)
             raw = raw_dir / platform / f'{name}.png'
             if not raw.exists():
                 print('skip (no raw shot):', raw)
